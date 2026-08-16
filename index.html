@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بۆ تۆ ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #120008, #4b0018);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    z-index: 2;
+}
+
+h1 {
+    font-size: 38px;
+    color: #ff4d88;
+}
+
+p {
+    font-size: 20px;
+}
+
+.heart {
+    font-size: 100px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+.love {
+    position: absolute;
+    color: #ff4d88;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff2f70;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart">❤️</div>
+
+    <h1>کەژین ❤️ ڕاڤان</h1>
+
+    <p>
+        تۆ جوانترین بەشی ژیانمی ❤️<br>
+        هەمیشە لە دڵمدا دەبیت.
+    </p>
+
+    <button onclick="showLove()">کلیک بکە ❤️</button>
+</div>
+
+<script>
+function showLove() {
+    alert("کەژین ❤️ ڕاڤان — تا کۆتایی ژیانم خۆشم دەوێیت ❤️");
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "love";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}, 300);
+</script>
+
+</body>
+</html>
